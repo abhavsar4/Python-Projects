@@ -2,7 +2,11 @@ import random
 
 choices = ["rock", "paper", "scissors"]
 player_choices = ["rock", "paper", "scissors"]
-player_choices = input("Enter your choice (rock, paper, scissors): ").lower()
+player_choices = input("Enter your choice (rock, paper, scissors): ").lower().strip()
+
+while player_choices not in choices:
+    player_choices = input("Invalid choice. Please pick again (\"rock\", \"paper\", \"scissors\"):").lower().strip()
+
 computerchoices = random.choice(choices)
 print(f"Computer chose: {computerchoices}")
 
